@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stéphane Willems — Portfolio (cloned)</title>
+  <meta name="description" content="Personal portfolio — freelance developer. Cloned layout for learning/customization." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#66d9e8; --glass: rgba(255,255,255,0.03);
+      --radius:16px; --maxw:1100px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071026 0%, #0b1220 100%);color:#e6eef6}
+    .container{max-width:var(--maxw);margin:40px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .profile-photo{width:100%;height:340px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0a2540,#09212f);display:flex;align-items:center;justify-content:center}
+    .profile-photo img{width:100%;height:100%;object-fit:cover}
+
+    h1{margin:0;font-size:28px}
+    .role{color:var(--muted);margin-top:6px}
+    .about{margin-top:14px;color:var(--muted);line-height:1.6}
+
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .badge{padding:8px 12px;background:var(--glass);border-radius:12px;font-weight:600;color:var(--accent);border:1px solid rgba(102,217,232,0.09)}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:transparent;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,0.03);min-width:120px;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* Projects grid */
+    .projects{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .project{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:8px 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Contact footer */
+    footer{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#8bd3ff);color:#04232f;font-weight:700;text-decoration:none}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .profile-photo{height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://assets.codepen.io/1468076/placeholder.png" alt="profile" />
+        <div>
+          <div style="font-weight:800">Stéphane Willems</div>
+          <div style="color:var(--muted);font-size:13px">Freelance developer — Frontend • Backend</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <aside class="card">
+        <div class="profile-photo">
+          <!-- replace with real photo -->
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Stéphane">
+        </div>
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Stéphane Willems</div>
+              <div class="role">Freelance Developer</div>
+            </div>
+            <div style="font-size:12px;color:var(--muted)">Based in Belgium</div>
+          </div>
+
+          <p class="about">I'm a freelance developer building accessible, high-performance websites and web apps. I enjoy clean design and pragmatic code. Available for freelance work.</p>
+
+          <div class="badges">
+            <div class="badge">HTML</div>
+            <div class="badge">CSS</div>
+            <div class="badge">JavaScript</div>
+            <div class="badge">React</div>
+            <div class="badge">Node.js</div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>8+</strong><span class="muted">years</span></div>
+            <div class="stat"><strong>50+</strong><span class="muted">projects</span></div>
+            <div class="stat"><strong>300k</strong><span class="muted">visitors</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <h1>Selected projects</h1>
+          <p style="color:var(--muted)">A short collection of recent work — click for details.</p>
+
+          <section id="projects" class="projects">
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <h3>Interactive UI Library</h3>
+              <p>Component-driven UI library with accessibility-first patterns and documentation site.</p>
+            </article>
+
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <h3>E‑commerce redesign</h3>
+              <p>Performance and conversion improvements for a mid-size store using React + Node.js.</p>
+            </article>
+
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1526378723806-3d5d6d3f5d51?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <h3>Performance audit</h3>
+              <p>Site audits, lighthouse improvements and a road‑map to reduce page weight and improve Core Web Vitals.</p>
+            </article>
+
+            <article class="project">
+              <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="project" style="width:100%;height:120px;object-fit:cover;border-radius:8px">
+              <h3>Documentation site</h3>
+              <p>Markdown-powered docs with search, versioning and code examples for a developer tool.</p>
+            </article>
+          </section>
+
+          <footer id="contact">
+            <div>
+              <strong>Want to work together?</strong>
+              <div style="color:var(--muted)">Email: hello@example.com — open to freelance and remote roles.</div>
+            </div>
+            <div>
+              <a class="btn" href="mailto:hello@example.com">Let's talk</a>
+            </div>
+          </footer>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card" style="margin-top:18px">
+          <h2>About</h2>
+          <p style="color:var(--muted)">I help teams and founders ship delightful products. I like small, focused teams, pay close attention to details and care deeply about performance and accessibility.</p>
+          <ul style="color:var(--muted)">
+            <li>Frontend: HTML, CSS, JS, React</li>
+            <li>Backend: Node.js, Express, PostgreSQL</li>
+            <li>Tools: Vite, Webpack, Docker, CI/CD</li>
+          </ul>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    // Small interactive touch: keyboard focus ring for keyboard users only
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
